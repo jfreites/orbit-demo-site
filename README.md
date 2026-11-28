@@ -8,7 +8,7 @@ marca; los bloques, el layout, los esquemas y la lectura del contenido vienen de
 
 | Archivo | Qué hace |
 |---|---|
-| `src/styles/site.css` | La **marca**: importa Tailwind y los estilos del paquete, y define los tokens (colores, tipografías, radios, remates) |
+| `src/styles/site.css` | La **marca**: importa Tailwind y los estilos del paquete, define los tokens (colores, tipografías, radios, remates) y los adornos propios sobre los bloques (franja del hero, barra de los títulos, viñetas con rombo…) |
 | `src/content.config.ts` | De dónde sale el contenido: con `CMS_URL` + `CMS_TOKEN` del **CMS** (`cmsLoader`), si no de los **JSON** de `src/data` |
 | `src/pages/[...slug].astro` | Cada página: `SitePage` (layout, header, footer, SEO) + `BlockRenderer` (los bloques) |
 | `src/pages/404.astro` | Página de error con los textos de los ajustes del sitio |
@@ -16,7 +16,7 @@ marca; los bloques, el layout, los esquemas y la lectura del contenido vienen de
 | `public/` | Logo, favicon e imágenes del contenido de respaldo |
 | `astro.config.mjs` | `contentRefresh`: en `astro dev`, el CMS avisa al publicar y la página se recarga |
 
-Todo lo demás (11 bloques, componentes, header/footer por defecto, validación con zod) es de `@jfreites/orbit-cms`.
+Todo lo demás (9 bloques con contenido por piezas, componentes, header/footer por defecto, validación con zod) es de `@jfreites/orbit-cms`.
 
 ## Usarlo
 

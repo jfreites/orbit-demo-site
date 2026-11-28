@@ -45,3 +45,397 @@
 		transparent 72%
 	);
 }
+
+/* =====================================================================
+ * Estilo propio de Monte Ocre sobre los bloques del paquete
+ * (el paquete los dibuja neutros: aquí van los adornos y medidas del diseño).
+ * ===================================================================== */
+
+/* ---- Contenido por piezas: espaciados del diseño ---- */
+.content {
+	--content-gap-eyebrow: 0;
+}
+.content-heading {
+	text-wrap: wrap;
+}
+.content > .content-heading + .content-lead {
+	margin-top: 1.5rem;
+}
+.content > * + .content-body {
+	margin-top: 2.5rem;
+}
+.content-lead {
+	font-size: var(--text-lg);
+	line-height: var(--text-lg--line-height);
+}
+
+/* ---- Títulos con barra desde el borde ---- */
+.text-with-image--image_right .content-heading,
+.text-with-image--image_left .content-heading,
+.card-grid__header .content-heading {
+	@apply title-decor;
+}
+/* La barra pasa por encima de la imagen cuando está a la izquierda */
+.text-with-image .content-heading {
+	z-index: 1;
+}
+
+/* ---- Texto con imagen (lado a lado) ---- */
+.text-with-image--image_right,
+.text-with-image--image_left {
+	& .content-heading {
+		@variant lg {
+			white-space: nowrap;
+		}
+	}
+	& .content-heading + .content-lead {
+		margin-top: 2rem;
+	}
+	& .content-lead {
+		max-width: 28rem;
+		font-weight: 500;
+		text-wrap: wrap;
+		letter-spacing: 0.05em;
+
+		@variant lg {
+			font-size: 23px;
+			line-height: var(--leading-snug);
+		}
+	}
+	& .content > * + .content-body {
+		margin-top: 2rem;
+	}
+	/* Viñetas con rombo del color destacado */
+	& .content-body ul {
+		list-style: none;
+		margin: 0;
+		padding-left: 0.25rem;
+
+		@variant lg {
+			padding-left: 2rem;
+		}
+	}
+	& .content-body li {
+		position: relative;
+		max-width: 28rem;
+		margin: 0;
+		padding-left: 1.75rem;
+		font-size: var(--text-base);
+		line-height: var(--text-base--line-height);
+		letter-spacing: 0.04em;
+
+		@variant lg {
+			font-size: var(--text-lg);
+			line-height: var(--text-lg--line-height);
+		}
+	}
+	& .content-body li + li {
+		margin-top: 1.25rem;
+	}
+	& .content-body li::before {
+		content: "";
+		position: absolute;
+		left: 0.15rem;
+		top: 0.55em;
+		width: 0.55rem;
+		height: 0.55rem;
+		rotate: 45deg;
+		background: var(--color-highlight);
+	}
+}
+
+/* ---- Frase destacada: un bloque «Texto» con un solo Destacado, con líneas degradadas a los lados ---- */
+.rich-text:has(> .content > .content-lead:only-child) {
+	max-width: none;
+	padding-inline: 0;
+
+	& .content-lead {
+		display: grid;
+		justify-items: center;
+		gap: 1.5rem;
+		padding-inline: var(--container-gutter);
+		font-family: var(--font-heading);
+		font-size: var(--text-display);
+		line-height: var(--text-display--line-height);
+		text-wrap: wrap;
+
+		&::after {
+			content: "";
+			width: 12rem;
+			height: 5px;
+			background: var(--gradient-line);
+		}
+
+		@variant lg {
+			grid-template-columns: 1fr minmax(auto, 52rem) 1fr;
+			align-items: center;
+			gap: 2rem;
+			padding-inline: 0;
+
+			&::before,
+			&::after {
+				content: "";
+				width: 100%;
+				height: 5px;
+				background: var(--gradient-line);
+			}
+			&::after {
+				scale: -1 1;
+			}
+		}
+	}
+}
+
+/* ---- Portada con franja (Texto con imagen, imagen arriba) ---- */
+.text-with-image--image_top[data-hero] {
+	& .content-heading {
+		font-size: var(--text-2xl);
+		line-height: var(--text-2xl--line-height);
+		font-weight: 600;
+		color: inherit;
+
+		@variant lg {
+			font-size: var(--text-4xl);
+			line-height: var(--text-4xl--line-height);
+		}
+	}
+	& .content-lead {
+		@variant lg {
+			font-size: var(--text-2xl);
+			line-height: var(--text-2xl--line-height);
+		}
+	}
+	/* El botón y la nota en una fila */
+	& .text-with-image__rest {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 1rem 1.5rem;
+
+		& > * {
+			margin-top: 0;
+		}
+		& > .content-lead {
+			flex-basis: 100%;
+			margin-bottom: 0.5rem;
+		}
+		& > .content-body {
+			font-size: var(--text-lg);
+
+			& p {
+				margin: 0;
+			}
+			& a {
+				font-weight: 600;
+				color: inherit;
+				text-decoration: none;
+				text-underline-offset: 4px;
+			}
+			& a:hover {
+				text-decoration: underline;
+			}
+		}
+	}
+	& .content-button--primary::after {
+		content: "";
+		width: 1.25rem;
+		height: 1.25rem;
+		background: currentColor;
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 8l4 4m0 0l-4 4m4-4H3'/%3E%3C/svg%3E") center / contain no-repeat;
+	}
+}
+
+/* ---- Portada en carrusel (Galería): franja de color, puntos y líneas ---- */
+.gallery--hero {
+	& .gallery__slide {
+		align-items: flex-start;
+	}
+	& .gallery__slide-content {
+		max-width: none;
+		margin: 0;
+		padding: 389px 0 5rem;
+
+		@variant lg {
+			padding: clamp(6rem, 10.2vw, 9.2rem) 0 0;
+		}
+	}
+	& .content {
+		max-width: none;
+	}
+	& .content > * {
+		margin-left: 1.5rem;
+
+		@variant lg {
+			margin-left: 4.25rem;
+		}
+	}
+	/* Antetítulo como franja */
+	& .content > .content-eyebrow {
+		position: relative;
+		z-index: 0;
+		display: flex;
+		align-items: center;
+		width: 298px;
+		height: 33px;
+		margin-left: 0;
+		padding-left: 1.5rem;
+		white-space: nowrap;
+		font-family: var(--font-sans);
+		font-size: var(--text-tagline);
+		line-height: var(--text-tagline--line-height);
+		letter-spacing: normal;
+		text-transform: none;
+		background: var(--color-highlight);
+		color: var(--color-on-highlight);
+
+		@variant lg {
+			display: table;
+			width: auto;
+			height: auto;
+			margin-left: 0;
+			padding: 1rem 3rem 1rem 4.25rem;
+			white-space: normal;
+			font-size: var(--text-tagline-lg);
+			line-height: 1.25;
+		}
+
+		/* Remate opcional a la derecha de la franja (máscara del tema) */
+		&::after {
+			content: "";
+			position: absolute;
+			z-index: -1;
+			top: 0;
+			left: calc(100% - 1px);
+			height: 100%;
+			aspect-ratio: var(--deco-tagline-ratio);
+			background-color: inherit;
+			mask: var(--deco-tagline-mask) left center / auto 100% no-repeat;
+		}
+	}
+	& .content > .content-eyebrow + * {
+		margin-top: 11px;
+
+		@variant lg {
+			margin-top: 2rem;
+		}
+	}
+	& .content-heading {
+		max-width: 42rem;
+		padding-right: 1.5rem;
+		font-family: var(--font-sans);
+		font-size: 20px;
+		line-height: var(--leading-snug);
+		font-weight: 400;
+		letter-spacing: 0.02em;
+		text-wrap: wrap;
+
+		@variant lg {
+			max-width: 50rem;
+			font-size: 40px;
+			line-height: 1.1;
+		}
+
+		/* Los saltos de línea solo en desktop */
+		@media (width < 64rem) {
+			& br {
+				display: none;
+			}
+		}
+
+		/* Tres puntos y doble línea debajo del texto (puntos de 8 px; líneas de 2 px a 16 y 26 px) */
+		&::after {
+			content: "";
+			display: block;
+			width: 6rem;
+			height: 28px;
+			margin-top: 1rem;
+			background:
+				radial-gradient(circle closest-side, var(--color-on-primary) 96%, transparent) 0 0 / 8px 8px no-repeat,
+				radial-gradient(circle closest-side, var(--color-on-primary) 96%, transparent) 16px 0 / 8px 8px no-repeat,
+				radial-gradient(circle closest-side, var(--color-on-primary) 96%, transparent) 32px 0 / 8px 8px no-repeat,
+				linear-gradient(var(--color-highlight) 0 0) 0 16px / 100% 2px no-repeat,
+				linear-gradient(var(--color-highlight) 0 0) 0 26px / 100% 2px no-repeat;
+		}
+	}
+	& .content-heading + .content-actions {
+		margin-top: 2rem;
+	}
+	& .content-button {
+		padding: 0.75rem 1.5rem;
+		border: 0;
+		background: var(--color-highlight);
+		color: var(--color-on-highlight);
+	}
+	& .gallery__dots {
+		@variant lg {
+			justify-content: flex-start;
+			padding-left: 4.5rem;
+		}
+	}
+}
+
+/* ---- Franja de logos: título más chico y del color del texto; barra antes del logo de cierre ---- */
+.logo-strip .content-heading {
+	font-size: 2rem;
+	line-height: var(--leading-tight);
+	font-weight: 400;
+	letter-spacing: 0.03em;
+	color: var(--color-text);
+
+	@variant lg {
+		font-size: 3.25rem;
+	}
+}
+.logo-strip__closing {
+	gap: 4rem;
+
+	@variant lg {
+		gap: 5rem;
+	}
+
+	&::before {
+		content: "";
+		width: 12rem;
+		height: 0.25rem;
+		background: var(--color-accent);
+
+		@variant lg {
+			width: 15rem;
+		}
+	}
+}
+
+/* ---- Íconos: introducción algo más grande en desktop ---- */
+.icon-grid .content-lead {
+	@variant lg {
+		font-size: var(--text-xl);
+		line-height: var(--text-xl--line-height);
+	}
+}
+
+/* ---- Texto: la bajada más grande ---- */
+.rich-text .content-lead {
+	font-size: var(--text-xl);
+	line-height: var(--text-xl--line-height);
+
+	@variant lg {
+		font-size: var(--text-2xl);
+		line-height: var(--text-2xl--line-height);
+	}
+}
+
+/* ---- Lista de una colección: «ver todos» como enlace ---- */
+.collection-list__footer .content-button {
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	font-weight: 400;
+	color: var(--color-accent);
+	text-decoration: underline;
+	text-underline-offset: 4px;
+
+	&:hover {
+		background: none;
+		color: var(--color-accent);
+	}
+}
