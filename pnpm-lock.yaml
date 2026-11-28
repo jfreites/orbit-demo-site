@@ -182,8 +182,8 @@ importers:
         specifier: 5.3.0
         version: 5.3.0
       '@jfreites/orbit-cms':
-        specifier: file:../orbit-cms/.pack/jfreites-orbit-cms-0.3.0.tgz
-        version: file:../orbit-cms/.pack/jfreites-orbit-cms-0.3.0.tgz(astro@7.4.13(@types/node@24.19.4)(jiti@2.7.0)(yaml@2.9.1))(tailwindcss@4.3.5)
+        specifier: 0.3.0
+        version: 0.3.0(astro@7.4.13(@types/node@24.19.4)(jiti@2.7.0)(yaml@2.9.1))(tailwindcss@4.3.5)
       '@tailwindcss/vite':
         specifier: 4.3.5
         version: 4.3.5(vite@8.3.8(@types/node@24.19.4)(jiti@2.7.0)(yaml@2.9.1))
@@ -634,9 +634,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@jfreites/orbit-cms@file:../orbit-cms/.pack/jfreites-orbit-cms-0.3.0.tgz':
-    resolution: {integrity: sha512-DxAw21qqeLItVen4MqtcfN8s37xCCUg3AadsZ6yP+SbKhJlHPVh1DfC4qWPvOdTI7qZiEteyQYn4ZJy6eMXdgA==, tarball: file:../orbit-cms/.pack/jfreites-orbit-cms-0.3.0.tgz}
-    version: 0.3.0
+  '@jfreites/orbit-cms@0.3.0':
+    resolution: {integrity: sha512-e2wBUUCPiqTKZ+MWk3C0fJSfe/L7dFAkDu5vpauuNqqb8vCDF6wYkZcblA/Nc5miPRzRNBBuLBqk6/Eg/ufjZQ==}
     engines: {node: ^22.23.5 || ^24.22.3 || >=26.13.1}
     hasBin: true
     peerDependencies:
@@ -2467,7 +2466,7 @@ snapshots:
   '@img/sharp-win32-x64@0.35.5':
     optional: true
 
-  '@jfreites/orbit-cms@file:../orbit-cms/.pack/jfreites-orbit-cms-0.3.0.tgz(astro@7.4.13(@types/node@24.19.4)(jiti@2.7.0)(yaml@2.9.1))(tailwindcss@4.3.5)':
+  '@jfreites/orbit-cms@0.3.0(astro@7.4.13(@types/node@24.19.4)(jiti@2.7.0)(yaml@2.9.1))(tailwindcss@4.3.5)':
     dependencies:
       '@tailwindcss/typography': 0.5.20(tailwindcss@4.3.5)
       astro: 7.4.13(@types/node@24.19.4)(jiti@2.7.0)(yaml@2.9.1)
